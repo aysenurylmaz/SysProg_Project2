@@ -1,0 +1,18 @@
+# Build artifacts
+*.o
+*.exe
+minishell
+tests/fd_writer
+tests/unlink_open_test
+
+# Temporary test & benchmark outputs
+*.tmp
+*.log
+tests/testdata/*
+!tests/testdata/.gitkeep
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
