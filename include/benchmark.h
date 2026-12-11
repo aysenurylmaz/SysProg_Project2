@@ -12,7 +12,10 @@
  *   C - Char-level stdio:    fgetc/fputc (using int)
  *   D - Buffered stdio:      fread/fwrite (128 B, 1 KiB, 8 KiB, 64 KiB)
  *
- * Writes each method to a separate recreated target file and verifies identical output.
+ * Full mode writes prefix.A, prefix.C, and prefix.<B|D>-<bytes>.
+ * Single mode defaults to 8192 bytes for B/D; A and C do not accept -b.
+ * Each copy reports real/user/sys seconds, excluding verification, and must
+ * match the source byte for byte.
  * Returns 0 on success, non-zero on error.
  */
 int cmd_mycat_bench(int argc, char **argv);
