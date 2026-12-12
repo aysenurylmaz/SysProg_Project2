@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proje 2 · RQ4 ve E4</title>
+<style>
+body { margin: 32px auto; padding: 0 20px; max-width: 1040px; color: #172334; font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.9rem; line-height: 1.2; }
+h2 { font-size: 1.2rem; margin: 1.3rem 0 .35rem; }
+p { margin: .45rem 0 .7rem; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .83rem; }
+thead { background: #eaf0f5; }
+th,td { border: 1px solid #a8b1bb; padding: .3rem .48rem; text-align: left; white-space: nowrap; }
+td:last-child { font-weight: 650; }
+figure { margin: .5rem 0; max-width: 950px; }
+svg { width: 100%; height: auto; font: 14px system-ui, sans-serif; fill: #172334; }
+.scroll { overflow-x: auto; }
+@media print { body { margin: 0; padding: 0; max-width: none; font-size: 10pt; }
+h1 { font-size: 20pt; } h2 { font-size: 13pt; } table { font-size: 7.4pt; }
+figure, table { break-inside: avoid; } .scroll { overflow: visible; } }
+</style>
+</head>
+<body>
+<h1>Proje 2 · RQ4 ve Deney E4</h1>
+<p><strong>Vildan</strong> · I/O tamponlama · 11 Aralık 2026</p>
+
+<h2>Araştırma sorusu ve hipotezler</h2>
+<p><strong>RQ4.</strong> Dosya kopyalamada sistem çağrısı ve stdio yöntemleri ile tampon boyutu <code>real</code>, <code>user</code> ve <code>sys</code> sürelerini nasıl etkiler?</p>
+<p><strong>H1.</strong> Bir baytlık sistem çağrıları yerine blok kullanılması, çağrı sayısını ve kopyalama süresini düşürür. Blok boyutu büyüdükçe bu kazanımın azalması beklenir.</p>
+<p><strong>H2.</strong> Stdio tamponlaması, bayt düzeyinde kopyalamada doğrudan sistem çağrılarına göre <code>sys</code> ve <code>real</code> sürelerini düşürür. Büyük bloklarda B ile D arasındaki farkın küçülmesi beklenir.</p>
+
+<h2>Deney düzeni</h2>
+<p>Ubuntu 24.04.1, WSL2 (Linux 6.6.87.2), ext4, AMD Ryzen 7 8845HS, GCC 13.3.0 ve glibc 2.39. Girdi 0–255 bayt dizisinin tekrarlarından ve <code>ff 00 80</code> son ekinden oluşan 20.971.523 baytlık normal bir dosyaydı. A bir baytlık, B bloklu <code>read/write</code> çağrılarını kullandı. C <code>fgetc/fputc</code>, D <code>fread/fwrite</code> ile kopyaladı. B ve D 128 B, 1 KiB, 8 KiB ve 64 KiB ile çalıştırıldı. C, glibc'nin varsayılan akış tamponunu kullandı.</p>
+<p>Her turda on yapılandırma karıştırılmış sırayla ve ayrı hedef dosyalarıyla çalıştırıldı. Koşu sırası ve her ölçümün sonucu E4-olcumler.csv dosyasına kaydedildi. Dosya her koşu öncesinde bütünüyle okunarak sayfa önbelleği ısıtıldı. Üç turda 30 çıktının tamamı hem program içinde hem de <code>cmp</code> ile kaynakla karşılaştırıldı. Dâhili zaman aralığı hedefin sıfıra kısaltılmasını, kopyalamayı ve stdio tamponlarının boşaltılmasını kapsar. CSV'deki GNU <code>time</code> sütunları, programın başlatılması ve program içi karşılaştırma dâhil tüm süreci ölçer. Sonuçlar, sıcak sayfa önbelleği ve işletim sisteminin normal yazma davranışı altında alınmıştır.</p>
+
+<h2>Üç tekrarlı sonuçlar</h2>
+<p>Her hücrede sıra <strong>real / user / sys</strong>, birim saniyedir. Medyan her sütun için üç tekrardan ayrı hesaplanmıştır.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Yöntem</th><th scope="col">Tekrar 1</th><th scope="col">Tekrar 2</th><th scope="col">Tekrar 3</th><th scope="col">Medyan</th></tr></thead>
+<tbody><tr><th scope="row">A · 1 B</th><td>31,517398 / 3,469875 / 27,989326</td><td>29,966281 / 3,008153 / 26,930371</td><td>29,555435 / 3,003876 / 26,514464</td><td>29,966281 / 3,008153 / 26,930371</td></tr><tr><th scope="row">B · 128 B</th><td>0,255464 / 0,020375 / 0,239345</td><td>0,241020 / 0,027972 / 0,219132</td><td>0,239757 / 0,023622 / 0,222351</td><td>0,241020 / 0,023622 / 0,222351</td></tr><tr><th scope="row">B · 1 KiB</th><td>0,045047 / 0,000000 / 0,046254</td><td>0,046212 / 0,000000 / 0,047456</td><td>0,048093 / 0,000000 / 0,047712</td><td>0,046212 / 0,000000 / 0,047456</td></tr><tr><th scope="row">B · 8 KiB</th><td>0,020248 / 0,000000 / 0,020796</td><td>0,020379 / 0,000000 / 0,020828</td><td>0,022305 / 0,000000 / 0,022135</td><td>0,020379 / 0,000000 / 0,020828</td></tr><tr><th scope="row">B · 64 KiB</th><td>0,018732 / 0,000000 / 0,019251</td><td>0,015913 / 0,000000 / 0,016351</td><td>0,016711 / 0,000000 / 0,017081</td><td>0,016711 / 0,000000 / 0,017081</td></tr><tr><th scope="row">C</th><td>0,109535 / 0,085044 / 0,027457</td><td>0,113233 / 0,100675 / 0,015174</td><td>0,119285 / 0,094535 / 0,023860</td><td>0,113233 / 0,094535 / 0,023860</td></tr><tr><th scope="row">D · 128 B</th><td>0,029246 / 0,000000 / 0,030020</td><td>0,027030 / 0,004110 / 0,023537</td><td>0,026355 / 0,002936 / 0,024113</td><td>0,027030 / 0,002936 / 0,024113</td></tr><tr><th scope="row">D · 1 KiB</th><td>0,029145 / 0,006760 / 0,023185</td><td>0,026963 / 0,007148 / 0,020530</td><td>0,026562 / 0,000000 / 0,027263</td><td>0,026963 / 0,006760 / 0,023185</td></tr><tr><th scope="row">D · 8 KiB</th><td>0,026508 / 0,000000 / 0,026963</td><td>0,022995 / 0,000000 / 0,023506</td><td>0,022909 / 0,003077 / 0,020438</td><td>0,022995 / 0,000000 / 0,023506</td></tr><tr><th scope="row">D · 64 KiB</th><td>0,018699 / 0,000000 / 0,019213</td><td>0,016804 / 0,002571 / 0,014613</td><td>0,017618 / 0,000000 / 0,018087</td><td>0,017618 / 0,000000 / 0,018087</td></tr></tbody></table></div>
+
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 370" role="img" aria-labelledby="chart-title chart-desc" font-family="system-ui, sans-serif" font-size="14" fill="#172334"><title id="chart-title">Yöntem başına medyan kopyalama süresi</title><desc id="chart-desc">Logaritmik milisaniye ekseni üzerinde her yapılandırmanın medyan real süresi. Değerlerin tamamı üstteki tabloda yer alır.</desc><line x1="113.00" x2="113.00" y1="12" y2="321" stroke="#a8b1bb"/><text x="113.00" y="341" text-anchor="middle">10</text><line x1="286.00" x2="286.00" y1="12" y2="321" stroke="#a8b1bb"/><text x="286.00" y="341" text-anchor="middle">100</text><line x1="459.00" x2="459.00" y1="12" y2="321" stroke="#a8b1bb"/><text x="459.00" y="341" text-anchor="middle">1000</text><line x1="632.00" x2="632.00" y1="12" y2="321" stroke="#a8b1bb"/><text x="632.00" y="341" text-anchor="middle">10000</text><line x1="805.00" x2="805.00" y1="12" y2="321" stroke="#a8b1bb"/><text x="805.00" y="341" text-anchor="middle">100000</text><text x="101" y="32" text-anchor="end">A · 1 B</text><rect x="113" y="18" width="601.46" height="19" fill="#23476c"/><text x="722.46" y="32">29966,28 ms</text><text x="101" y="62" text-anchor="end">B · 128 B</text><rect x="113" y="48" width="239.10" height="19" fill="#127263"/><text x="360.10" y="62">241,02 ms</text><text x="101" y="92" text-anchor="end">B · 1 KiB</text><rect x="113" y="78" width="115.00" height="19" fill="#127263"/><text x="236.00" y="92">46,21 ms</text><text x="101" y="122" text-anchor="end">B · 8 KiB</text><rect x="113" y="108" width="53.49" height="19" fill="#127263"/><text x="174.49" y="122">20,38 ms</text><text x="101" y="152" text-anchor="end">B · 64 KiB</text><rect x="113" y="138" width="38.58" height="19" fill="#127263"/><text x="159.58" y="152">16,71 ms</text><text x="101" y="182" text-anchor="end">C</text><rect x="113" y="168" width="182.34" height="19" fill="#814520"/><text x="303.34" y="182">113,23 ms</text><text x="101" y="212" text-anchor="end">D · 128 B</text><rect x="113" y="198" width="74.71" height="19" fill="#5b4789"/><text x="195.71" y="212">27,03 ms</text><text x="101" y="242" text-anchor="end">D · 1 KiB</text><rect x="113" y="228" width="74.52" height="19" fill="#5b4789"/><text x="195.52" y="242">26,96 ms</text><text x="101" y="272" text-anchor="end">D · 8 KiB</text><rect x="113" y="258" width="62.56" height="19" fill="#5b4789"/><text x="183.56" y="272">23,00 ms</text><text x="101" y="302" text-anchor="end">D · 64 KiB</text><rect x="113" y="288" width="42.55" height="19" fill="#5b4789"/><text x="163.55" y="302">17,62 ms</text><text x="459" y="364" text-anchor="middle">Medyan real (ms, logaritmik ölçek)</text></svg><figcaption>Şekil E4. On yapılandırmanın medyan kopyalama süresi.</figcaption></figure>
+
+<h2>RQ4 değerlendirmesi</h2>
+<p><strong>H1.</strong> A'nın medyanı 29966,28 ms iken B, 128 B ile 241,02 ms ve 64 KiB ile 16,71 ms sürdü. B'nin en düşük medyanı B · 64 KiB ile 16,71 ms oldu. B'de ardışık tampon artışlarıyla sağlanan mutlak süre kazanımı azaldı.</p>
+<p><strong>H2.</strong> A'nın medyan real süresi C'ninkinin yaklaşık 264,6 katıydı (29966,28 ms ve 113,23 ms). A'da medyan user/sys sırasıyla 3008,15 ve 26930,37 ms, C'de 94,53 ve 23,86 ms idi. D, eşit boyuttaki dört B yapılandırmasının 2 karşılaştırmasında daha düşük medyan real verdi. B ile D arasındaki mutlak fark 64 KiB'de 128 B'ye kıyasla daha küçüktü. D'nin en düşük medyanı D · 64 KiB ile 17,62 ms, tüm yapılandırmalar arasındaki en düşük medyan B · 64 KiB ile 16,71 ms oldu. Bu sıralama, üç tekrarlı bu WSL2 ölçüm koşullarına aittir.</p>
+
+<h2>Test Senaryosu 10</h2>
+<p><code>make test-benchmark</code> on yapılandırmada çıktı ve süre satırlarını, tek yöntem seçimini, mevcut hedefin kısaltılmasını, 20 MiB altındaki girdinin reddini ve aynı inode'a yazmanın kaynak korunarak engellenmesini doğruladı. Ekip entegrasyonunda <code>make test</code> aynı senaryoyu mini-shell üzerinden çalıştırır.</p>
+</body></html>
