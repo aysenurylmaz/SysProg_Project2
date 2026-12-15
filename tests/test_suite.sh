@@ -53,11 +53,12 @@ cd "${TMP_DIR}" || exit 1
 echo "Running test suite in temporary directory: ${TMP_DIR}"
 echo "--------------------------------------------------------"
 
-# TODO(Member 1): Scenario 1 - External command execution & waiting for child
-# TODO(Member 1): Scenario 2 - echo test > out.txt and echo more >> out.txt
-# TODO(Member 1): Scenario 3 - Standard input redirection with cat < input.txt
-# TODO(Member 1): Scenario 4 - Redirection order: > out.txt 2>&1 vs 2>&1 > out.txt
-# TODO(Member 1): Scenario 5 - Custom fd redirection (3> / 9>) with tests/fd_writer
+# ELİF GÜL ARSLAN - member 1
+# Scenario 1 - External command execution & waiting for child
+# Scenario 2 - echo test > out.txt and echo more >> out.txt
+# Scenario 3 - Standard input redirection with cat < input.txt
+# Scenario 4 - Redirection order: > out.txt 2>&1 vs 2>&1 > out.txt
+# Scenario 5 - Custom fd redirection (3> / 9>) with tests/fd_writer
 
 FD_WRITER="${PROJECT_ROOT}/tests/fd_writer"
 
