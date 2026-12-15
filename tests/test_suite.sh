@@ -53,11 +53,67 @@ cd "${TMP_DIR}" || exit 1
 echo "Running test suite in temporary directory: ${TMP_DIR}"
 echo "--------------------------------------------------------"
 
-# TODO(Member 1): Scenario 1 - External command execution & waiting for child
-# TODO(Member 1): Scenario 2 - echo test > out.txt and echo more >> out.txt
-# TODO(Member 1): Scenario 3 - Standard input redirection with cat < input.txt
-# TODO(Member 1): Scenario 4 - Redirection order: > out.txt 2>&1 vs 2>&1 > out.txt
-# TODO(Member 1): Scenario 5 - Custom fd redirection (3> / 9>) with tests/fd_writer
+# ELİF GÜL ARSLAN - member 1
+# Scenario 1 - External command execution & waiting for child
+# Scenario 2 - echo test > out.txt and echo more >> out.txt
+# Scenario 3 - Standard input redirection with cat < input.txt
+# Scenario 4 - Redirection order: > out.txt 2>&1 vs 2>&1 > out.txt
+# Scenario 5 - Custom fd redirection (3> / 9>) with tests/fd_writer
+
+FD_WRITER="${PROJECT_ROOT}/tests/fd_writer"
+
+scenario_1() {
+    local out
+    out="$(printf '\n   \necho "hello   world" '\''single quoted'\''\nnonexistent_cmd_xyz\necho alive\nexit\n' | "${MINISHELL}" 2>s1.err)" || return 1
+    [[ "${out}" == $'hello   world single quoted\nalive' ]] &&
+        grep -q 'nonexistent_cmd_xyz' s1.err
+}
+
+scenario_2() {
+    printf 'echo test > out.txt\necho more >> out.txt\nexit\n' | "${MINISHELL}" >/dev/null 2>&1 || return 1
+    [[ "$(cat out.txt)" == $'test\nmore' ]]
+}
+
+scenario_3() {
+    printf 'line one\nline two\n' > input.txt || return 1
+    local out
+    out="$(printf 'cat < input.txt\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    [[ "${out}" == $'line one\nline two' ]]
+}
+
+scenario_4() {
+    [[ -x "${FD_WRITER}" ]] || return 1
+    local cap4a cap4b
+    cap4a="$(printf '%s > out4a.txt 2>&1\nexit\n' "${FD_WRITER}" | "${MINISHELL}" 2>&1)" || return 1
+    [[ -z "${cap4a}" ]] &&
+        grep -q '^STDOUT_LINE$' out4a.txt &&
+        grep -q '^STDERR_LINE$' out4a.txt || return 1
+
+    cap4b="$(printf '%s 2>&1 > out4b.txt\nexit\n' "${FD_WRITER}" | "${MINISHELL}" 2>/dev/null)" || return 1
+    [[ "${cap4b}" == "STDERR_LINE" ]] &&
+        [[ "$(cat out4b.txt)" == "STDOUT_LINE" ]]
+}
+
+scenario_5() {
+    [[ -x "${FD_WRITER}" ]] || return 1
+    printf '%s 3 3> fd3.txt > fd3_out.txt 2> fd3_err.txt\nexit\n' "${FD_WRITER}" | "${MINISHELL}" || return 1
+    printf '%s 9 9> fd9.txt > fd9_out.txt 2> fd9_err.txt\nexit\n' "${FD_WRITER}" | "${MINISHELL}" || return 1
+
+    [[ "$(cat fd3.txt)" == "FD_3_LINE" ]] &&
+        [[ "$(cat fd3_out.txt)" == "STDOUT_LINE" ]] &&
+        [[ "$(cat fd3_err.txt)" == "STDERR_LINE" ]] &&
+        [[ "$(cat fd9.txt)" == "FD_9_LINE" ]] &&
+        [[ "$(cat fd9_out.txt)" == "STDOUT_LINE" ]] &&
+        [[ "$(cat fd9_err.txt)" == "STDERR_LINE" ]]
+}
+
+if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
+    if scenario_1; then report_pass "Scenario 1: external command execution & quotes"; else report_fail "Scenario 1"; fi
+    if scenario_2; then report_pass "Scenario 2: > and >> redirection"; else report_fail "Scenario 2"; fi
+    if scenario_3; then report_pass "Scenario 3: < stdin redirection"; else report_fail "Scenario 3"; fi
+    if scenario_4; then report_pass "Scenario 4: > out 2>&1 vs 2>&1 > out order"; else report_fail "Scenario 4"; fi
+    if scenario_5; then report_pass "Scenario 5: custom fd redirection (3>, 9>)"; else report_fail "Scenario 5"; fi
+fi
 # TODO(Member 2): Scenario 6 - myls -F classification (regular, dir '/', symlink '@', exec '*')
 # TODO(Member 2 & 3): Scenario 7 - mydu & mydu -n on nested tree with hard links
 # TODO(Member 3): Scenario 8 - mylink, mysymlink, myreadlink, mychmod, myumask
@@ -122,7 +178,7 @@ fi
 
 echo "--------------------------------------------------------"
 if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
-    echo "[SKIP] Scenarios 1-9: pending team integration"
+        echo "[SKIP] Scenarios 6-9: pending team integration"
 fi
 echo "Summary: ${PASS_COUNT} passed, ${FAIL_COUNT} failed"
 
