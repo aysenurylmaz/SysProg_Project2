@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="920" height="340" fill="#ffffff"/>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Deney E2 (RQ2): Dosya Sayısı ve Dizin Derinliğinin Gezinme Süresine Etkisi</text>
+  <text x="252.5" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#172334">A) Dosya Sayısı Etkisi (Sabit Derinlik = 2)</text>
+  <line x1="75" y1="270" x2="430" y2="270" stroke="#475569" stroke-width="1.2"/>
+  <line x1="75" y1="70" x2="75" y2="270" stroke="#475569" stroke-width="1.2"/>
+  <text x="67" y="274.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+  <line x1="75" y1="220.0" x2="430" y2="220.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="67" y="224.0" text-anchor="end" font-size="11" fill="#475569">10</text>
+  <line x1="75" y1="170.0" x2="430" y2="170.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="67" y="174.0" text-anchor="end" font-size="11" fill="#475569">20</text>
+  <line x1="75" y1="120.0" x2="430" y2="120.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="67" y="124.0" text-anchor="end" font-size="11" fill="#475569">30</text>
+  <line x1="75" y1="70.0" x2="430" y2="70.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="67" y="74.0" text-anchor="end" font-size="11" fill="#475569">40</text>
+  <text x="33" y="170.0" text-anchor="middle" font-size="11.5" fill="#334155" transform="rotate(-90 33 170.0)">Ortalama Süre (ms)</text>
+  <text x="252.5" y="310" text-anchor="middle" font-size="11.5" fill="#334155">Dosya Sayısı (N)</text>
+  <rect x="96.3" y="265.3" width="46.1" height="4.7" rx="3" fill="#1d4ed8"/>
+  <text x="119.4" y="259.3" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">0.95 ms</text>
+  <text x="119.4" y="288" text-anchor="middle" font-size="11.5" fill="#172334">100</text>
+  <rect x="185.1" y="261.7" width="46.1" height="8.3" rx="3" fill="#1d4ed8"/>
+  <text x="208.1" y="255.7" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">1.67 ms</text>
+  <text x="208.1" y="288" text-anchor="middle" font-size="11.5" fill="#172334">1,000</text>
+  <rect x="273.8" y="243.2" width="46.1" height="26.8" rx="3" fill="#1d4ed8"/>
+  <text x="296.9" y="237.2" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">5.36 ms</text>
+  <text x="296.9" y="288" text-anchor="middle" font-size="11.5" fill="#172334">5,000</text>
+  <rect x="362.6" y="99.4" width="46.1" height="170.6" rx="3" fill="#1d4ed8"/>
+  <text x="385.6" y="93.4" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">34.12 ms</text>
+  <text x="385.6" y="288" text-anchor="middle" font-size="11.5" fill="#172334">20,000</text>
+  <text x="697.5" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#172334">B) Dizin Derinliği Etkisi (Sabit Dosya = 1,000)</text>
+  <line x1="520" y1="270" x2="875" y2="270" stroke="#475569" stroke-width="1.2"/>
+  <line x1="520" y1="70" x2="520" y2="270" stroke="#475569" stroke-width="1.2"/>
+  <text x="512" y="274.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+  <line x1="520" y1="220.0" x2="875" y2="220.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="512" y="224.0" text-anchor="end" font-size="11" fill="#475569">3</text>
+  <line x1="520" y1="170.0" x2="875" y2="170.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="512" y="174.0" text-anchor="end" font-size="11" fill="#475569">6</text>
+  <line x1="520" y1="120.0" x2="875" y2="120.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="512" y="124.0" text-anchor="end" font-size="11" fill="#475569">9</text>
+  <line x1="520" y1="70.0" x2="875" y2="70.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="512" y="74.0" text-anchor="end" font-size="11" fill="#475569">12</text>
+  <text x="478" y="170.0" text-anchor="middle" font-size="11.5" fill="#334155" transform="rotate(-90 478 170.0)">Ortalama Süre (ms)</text>
+  <text x="697.5" y="310" text-anchor="middle" font-size="11.5" fill="#334155">Dizin Derinliği (D)</text>
+  <rect x="541.3" y="242.2" width="46.1" height="27.8" rx="3" fill="#0f766e"/>
+  <text x="564.4" y="236.2" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">1.67 ms</text>
+  <text x="564.4" y="288" text-anchor="middle" font-size="11.5" fill="#172334">D=2</text>
+  <rect x="630.0" y="226.9" width="46.1" height="43.1" rx="3" fill="#0f766e"/>
+  <text x="653.1" y="220.9" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">2.58 ms</text>
+  <text x="653.1" y="288" text-anchor="middle" font-size="11.5" fill="#172334">D=10</text>
+  <rect x="718.8" y="203.1" width="46.1" height="66.9" rx="3" fill="#0f766e"/>
+  <text x="741.9" y="197.1" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">4.02 ms</text>
+  <text x="741.9" y="288" text-anchor="middle" font-size="11.5" fill="#172334">D=50</text>
+  <rect x="807.5" y="91.1" width="46.1" height="178.9" rx="3" fill="#0f766e"/>
+  <text x="830.6" y="85.1" text-anchor="middle" font-size="11" font-weight="600" fill="#172334">10.74 ms</text>
+  <text x="830.6" y="288" text-anchor="middle" font-size="11.5" fill="#172334">D=200</text>
+</svg>
