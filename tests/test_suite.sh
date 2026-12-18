@@ -31,6 +31,7 @@ fi
 
 TMP_DIR="$(mktemp -d)" || exit 1
 cleanup() {
+    chmod -R u+rwx "${TMP_DIR}" 2>/dev/null || true
     rm -rf "${TMP_DIR}"
 }
 trap cleanup EXIT
@@ -114,8 +115,81 @@ if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
     if scenario_4; then report_pass "Scenario 4: > out 2>&1 vs 2>&1 > out order"; else report_fail "Scenario 4"; fi
     if scenario_5; then report_pass "Scenario 5: custom fd redirection (3>, 9>)"; else report_fail "Scenario 5"; fi
 fi
-# TODO(Member 2): Scenario 6 - myls -F classification (regular, dir '/', symlink '@', exec '*')
-# TODO(Member 2 & 3): Scenario 7 - mydu & mydu -n on nested tree with hard links
+
+# AYSENUR YILMAZ - member 2
+# Scenario 6 - myls -F classification (regular, dir '/', symlink '@', exec '*')
+# Scenario 7 - mydu & mydu -n on nested tree with hard links, symlink cycle, deep DIR* bound & error resilience
+
+scenario_6() {
+    mkdir -p s6_dir/z_dir s6_dir/a_dir || return 1
+    printf 'hello' > s6_dir/b_reg.txt || return 1
+    printf '#!/bin/sh\necho hi\n' > s6_dir/c_exec.sh || return 1
+    chmod +x s6_dir/c_exec.sh || return 1
+    ln -s b_reg.txt s6_dir/d_sym_file || return 1
+    ln -s z_dir s6_dir/e_sym_dir || return 1
+    ln -s nonexistent s6_dir/f_broken_sym || return 1
+
+    local out expected
+    expected=$'a_dir/\nb_reg.txt\nc_exec.sh*\nd_sym_file@\ne_sym_dir@\nf_broken_sym@\nz_dir/'
+    out="$(printf 'myls -F s6_dir\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    [[ "${out}" == "${expected}" ]] || return 1
+
+    # Also verify built-in stdout redirection works cleanly
+    printf 'myls -F s6_dir > s6_out.txt\nexit\n' | "${MINISHELL}" >/dev/null 2>&1 || return 1
+    [[ "$(cat s6_out.txt)" == "${expected}" ]]
+}
+
+scenario_7() {
+    mkdir -p s7_dir/sub1/sub2 || return 1
+    dd if=/dev/zero of=s7_dir/f1.bin bs=1 count=1000 status=none || return 1
+    dd if=/dev/zero of=s7_dir/sub1/f2.bin bs=1 count=2500 status=none || return 1
+    ln s7_dir/f1.bin s7_dir/sub1/f1_hl1.bin || return 1
+    ln s7_dir/f1.bin s7_dir/sub1/sub2/f1_hl2.bin || return 1
+    ln -s "${TMP_DIR}/s7_dir" s7_dir/sub1/sub2/cycle_to_root || return 1
+
+    local out_track out_notrack
+    out_track="$(printf 'mydu s7_dir\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    grep -q 'Total logical size: 3500 bytes' <<< "${out_track}" &&
+        grep -q 'KiB' <<< "${out_track}" &&
+        grep -q 'files=2, directories=3, errors=0, hardlink_tracking=enabled' <<< "${out_track}" || return 1
+
+    out_notrack="$(printf 'mydu -n s7_dir\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    grep -q 'Total logical size: 5500 bytes' <<< "${out_notrack}" &&
+        grep -q 'files=4, directories=3, errors=0, hardlink_tracking=disabled' <<< "${out_notrack}" || return 1
+
+    # Bounded open DIR* check: 60 nested directories under strict fd limit
+    local deep_cur="s7_deep"
+    local i
+    for (( i = 1; i <= 60; i++ )); do
+        deep_cur="${deep_cur}/d${i}"
+    done
+    mkdir -p "${deep_cur}" || return 1
+    printf '0123456789' > "${deep_cur}/leaf.txt" || return 1
+
+    local out_deep
+    out_deep="$(bash -c "ulimit -n 32 && printf 'mydu s7_deep\nexit\n' | '${MINISHELL}'" 2>/dev/null)" || return 1
+    grep -q 'Total logical size: 10 bytes' <<< "${out_deep}" &&
+        grep -q 'files=1, directories=61, errors=0' <<< "${out_deep}" || return 1
+
+    # Error resilience: unreadable subdir reported while sibling dir is still counted
+    mkdir -p s7_err/ok_dir s7_err/no_access || return 1
+    printf '123456' > s7_err/ok_dir/a.txt || return 1
+    printf '999999' > s7_err/no_access/secret.txt || return 1
+    chmod 000 s7_err/no_access || return 1
+
+    local out_err
+    out_err="$(printf 'mydu s7_err\nexit 0\n' | "${MINISHELL}" 2>s7.err)"
+    chmod 755 s7_err/no_access || return 1
+    grep -q 'no_access' s7.err &&
+        grep -q 'Total logical size: 6 bytes' <<< "${out_err}" &&
+        grep -q 'errors=1' <<< "${out_err}"
+}
+
+if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
+    if scenario_6; then report_pass "Scenario 6: myls -F classification & sorting"; else report_fail "Scenario 6: myls -F"; fi
+    if scenario_7; then report_pass "Scenario 7: mydu & mydu -n (hard links, cycles, DIR* bound, errors)"; else report_fail "Scenario 7: mydu"; fi
+fi
+
 # TODO(Member 3): Scenario 8 - mylink, mysymlink, myreadlink, mychmod, myumask
 # TODO(Member 3): Scenario 9 - unlink() on an open file descriptor (tests/unlink_open_test)
 # Scenario 10: Use a binary fixture containing NUL and 0xff and a partial final block.
@@ -178,7 +252,7 @@ fi
 
 echo "--------------------------------------------------------"
 if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
-        echo "[SKIP] Scenarios 6-9: pending team integration"
+        echo "[SKIP] Scenarios 8-9: pending Member 3 (feature/file-link-ops) integration"
 fi
 echo "Summary: ${PASS_COUNT} passed, ${FAIL_COUNT} failed"
 
