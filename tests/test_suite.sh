@@ -190,8 +190,52 @@ if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
     if scenario_7; then report_pass "Scenario 7: mydu & mydu -n (hard links, cycles, DIR* bound, errors)"; else report_fail "Scenario 7: mydu"; fi
 fi
 
-# TODO(Member 3): Scenario 8 - mylink, mysymlink, myreadlink, mychmod, myumask
-# TODO(Member 3): Scenario 9 - unlink() on an open file descriptor (tests/unlink_open_test)
+# RANA İREM ÖZEN - member 3
+# Scenario 8 - mylink, mysymlink, myreadlink, mychmod, myumask, myunlink
+# Scenario 9 - unlink() on an open file descriptor (tests/unlink_open_test)
+
+UNLINK_TEST="${PROJECT_ROOT}/tests/unlink_open_test"
+
+scenario_8() {
+    printf 'link-test-content\n' > s8_orig.txt || return 1
+
+    printf 'mylink s8_orig.txt s8_hard.txt\nmysymlink s8_orig.txt s8_sym.txt\nmychmod 0640 s8_orig.txt\nexit\n' | "${MINISHELL}" >/dev/null 2>s8.err || return 1
+
+    local ino_orig ino_hard nlink_before nlink_after perm target umask_out
+    ino_orig="$(stat -c '%i' s8_orig.txt)" || return 1
+    ino_hard="$(stat -c '%i' s8_hard.txt)" || return 1
+    nlink_before="$(stat -c '%h' s8_orig.txt)" || return 1
+    perm="$(stat -c '%a' s8_orig.txt)" || return 1
+
+    [[ "${ino_orig}" == "${ino_hard}" ]] &&
+        [[ "${nlink_before}" -eq 2 ]] &&
+        [[ -L s8_sym.txt ]] &&
+        [[ "${perm}" == "640" ]] || return 1
+
+    target="$(printf 'myreadlink s8_sym.txt\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    [[ "${target}" == "s8_orig.txt" ]] || return 1
+
+    umask_out="$(printf 'myumask 0027\nexit\n' | "${MINISHELL}" 2>/dev/null)" || return 1
+    grep -q 'new umask: 0027' <<< "${umask_out}" &&
+        grep -q '0640' <<< "${umask_out}" || return 1
+
+    printf 'myunlink s8_hard.txt\nexit\n' | "${MINISHELL}" >/dev/null 2>>s8.err || return 1
+    nlink_after="$(stat -c '%h' s8_orig.txt)" || return 1
+    [[ ! -e s8_hard.txt ]] && [[ -f s8_orig.txt ]] && [[ "${nlink_after}" -eq 1 ]]
+}
+
+scenario_9() {
+    [[ -x "${UNLINK_TEST}" ]] || return 1
+    local out
+    out="$(printf '%s %s\nexit\n' "${UNLINK_TEST}" "${TMP_DIR}" | "${MINISHELL}" 2>s9.err)" || return 1
+    grep -q '^PASS:' <<< "${out}"
+}
+
+if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
+    if scenario_8; then report_pass "Scenario 8: mylink, mysymlink, myreadlink, mychmod, myumask, myunlink"; else report_fail "Scenario 8"; fi
+    if scenario_9; then report_pass "Scenario 9: unlink() on open file descriptor"; else report_fail "Scenario 9"; fi
+fi
+
 # Scenario 10: Use a binary fixture containing NUL and 0xff and a partial final block.
 run_benchmark() {
     if [[ "${TEST_PROGRAM}" == "${BENCHMARK_TOOL}" ]]; then
@@ -251,9 +295,7 @@ else
 fi
 
 echo "--------------------------------------------------------"
-if [[ "${TEST_PROGRAM}" == "${MINISHELL}" ]]; then
-        echo "[SKIP] Scenarios 8-9: pending Member 3 (feature/file-link-ops) integration"
-fi
+
 echo "Summary: ${PASS_COUNT} passed, ${FAIL_COUNT} failed"
 
 if [[ "${FAIL_COUNT}" -ne 0 ]]; then
