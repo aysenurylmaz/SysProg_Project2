@@ -1,0 +1,7 @@
+id,scenario,unique_files,extra_hardlinks,symlinks,expected_bytes,on_bytes,on_files,on_dirs,on_errors,off_bytes,off_files,off_dirs,off_errors,inflation_bytes,inflation_pct
+E3-1,No hard links (baseline),10,0,0,102400,102400,10,3,0,102400,10,3,0,0,0.0
+E3-2,1 hard link (10% extra entries),10,1,0,102400,102400,10,3,0,112640,11,3,0,10240,10.0
+E3-3,2x links/file (10 extra),10,10,0,102400,102400,10,4,0,204800,20,4,0,102400,100.0
+E3-4,5x links/file (40 extra),10,40,0,102400,102400,10,7,0,512000,50,7,0,409600,400.0
+E3-5,"Skewed (1x100 KiB, 4 extra)",10,4,0,111616,111616,10,7,0,521216,14,7,0,409600,366.97
+E3-6,2x links/file + 5 symlinks,10,10,5,102400,102400,10,5,0,204800,20,5,0,102400,100.0
