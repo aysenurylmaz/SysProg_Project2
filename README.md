@@ -159,7 +159,7 @@ cmp source.bin result.bin
 | **Elif Gül Arslan** (`b231202061`) | `feature/shell-redirection` | `src/main.c`, `src/shell.c`, `include/shell.h`, `src/redirection.c`, `include/redirection.h`, `tests/fd_writer.c` | RQ1, H4, E1 |
 | **Ayşenur Yılmaz** (`b231202019`) | `feature/dir-manager` | `src/dir_manager.c`, `include/dir_manager.h` | RQ2, E2 |
 | **Rana İrem Özen** (`b241202002`) | `feature/file-link-ops` | `src/inode_tracker.c`, `include/inode_tracker.h`, `src/file_ops.c`, `include/file_ops.h`, `tests/unlink_open_test.c` | RQ3, H3, E3 |
-| **Vildan Karaca** (`b2312092027`) | `feature/io-benchmark` | `src/benchmark.c`, `include/benchmark.h`, `Makefile`, `tests/test_suite.sh`, `README.md` | RQ4, H1–H2, E4 |
+| **Vildan Karaca** (`b231202027`) | `feature/io-benchmark` | `src/benchmark.c`, `include/benchmark.h`, `Makefile`, `tests/test_suite.sh`, `README.md` | RQ4, H1–H2, E4 |
 
 ---
 
