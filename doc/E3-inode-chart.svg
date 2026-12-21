@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460">
+<style>
+  text { font-family: Arial, Helvetica, sans-serif; fill: #1e293b; }
+  .title { font-size: 16px; font-weight: bold; }
+  .subtitle { font-size: 11.5px; fill: #475569; }
+  .axis-label { font-size: 12px; font-weight: bold; }
+  .tick { font-size: 11px; fill: #475569; }
+  .val { font-size: 9.5px; font-weight: bold; }
+  .pct { font-size: 9.5px; font-weight: bold; fill: #b91c1c; }
+  .legend { font-size: 11.5px; }
+</style>
+<rect width="880" height="460" fill="#ffffff"/>
+<text x="440.0" y="28" text-anchor="middle" class="title">Experiment E3: Effect of Hard-Link Inode Tracking on Logical Size</text>
+<text x="440.0" y="47" text-anchor="middle" class="subtitle">Comparison of expected unique size vs. mydu (tracking enabled) and mydu -n (tracking disabled) [KiB]</text>
+<line x1="78" y1="342.0" x2="848" y2="342.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="68" y="346.0" text-anchor="end" class="tick">0</text>
+<line x1="78" y1="297.7" x2="848" y2="297.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="301.7" text-anchor="end" class="tick">100</text>
+<line x1="78" y1="253.3" x2="848" y2="253.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="257.3" text-anchor="end" class="tick">200</text>
+<line x1="78" y1="209.0" x2="848" y2="209.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="213.0" text-anchor="end" class="tick">300</text>
+<line x1="78" y1="164.7" x2="848" y2="164.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="168.7" text-anchor="end" class="tick">400</text>
+<line x1="78" y1="120.3" x2="848" y2="120.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="124.3" text-anchor="end" class="tick">500</text>
+<line x1="78" y1="76.0" x2="848" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="80.0" text-anchor="end" class="tick">600</text>
+<line x1="78" y1="76" x2="78" y2="342" stroke="#475569" stroke-width="1.2"/>
+<text x="24" y="209.0" text-anchor="middle" transform="rotate(-90 24 209.0)" class="axis-label">Computed Logical Size (KiB)</text>
+<rect x="102.2" y="297.7" width="24" height="44.3" fill="#64748b" rx="2"/>
+<rect x="130.2" y="297.7" width="24" height="44.3" fill="#0d9488" rx="2"/>
+<text x="142.2" y="293.7" text-anchor="middle" class="val">100</text>
+<rect x="158.2" y="297.7" width="24" height="44.3" fill="#dc2626" rx="2"/>
+<text x="170.2" y="282.7" text-anchor="middle" class="pct">+0.0%</text>
+<text x="170.2" y="293.7" text-anchor="middle" class="val">100</text>
+<text x="142.2" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-1</text>
+<text x="142.2" y="374" text-anchor="middle" class="tick">Baseline</text>
+<text x="142.2" y="387" text-anchor="middle" class="tick" fill="#64748b">0 extra links</text>
+<rect x="230.5" y="297.7" width="24" height="44.3" fill="#64748b" rx="2"/>
+<rect x="258.5" y="297.7" width="24" height="44.3" fill="#0d9488" rx="2"/>
+<text x="270.5" y="293.7" text-anchor="middle" class="val">100</text>
+<rect x="286.5" y="293.2" width="24" height="48.8" fill="#dc2626" rx="2"/>
+<text x="298.5" y="278.2" text-anchor="middle" class="pct">+10.0%</text>
+<text x="298.5" y="289.2" text-anchor="middle" class="val">110</text>
+<text x="270.5" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-2</text>
+<text x="270.5" y="374" text-anchor="middle" class="tick">1 Hard Link</text>
+<text x="270.5" y="387" text-anchor="middle" class="tick" fill="#64748b">1 extra entry</text>
+<rect x="358.8" y="297.7" width="24" height="44.3" fill="#64748b" rx="2"/>
+<rect x="386.8" y="297.7" width="24" height="44.3" fill="#0d9488" rx="2"/>
+<text x="398.8" y="293.7" text-anchor="middle" class="val">100</text>
+<rect x="414.8" y="253.3" width="24" height="88.7" fill="#dc2626" rx="2"/>
+<text x="426.8" y="238.3" text-anchor="middle" class="pct">+100.0%</text>
+<text x="426.8" y="249.3" text-anchor="middle" class="val">200</text>
+<text x="398.8" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-3</text>
+<text x="398.8" y="374" text-anchor="middle" class="tick">2x Links/File</text>
+<text x="398.8" y="387" text-anchor="middle" class="tick" fill="#64748b">10 extra entries</text>
+<rect x="487.2" y="297.7" width="24" height="44.3" fill="#64748b" rx="2"/>
+<rect x="515.2" y="297.7" width="24" height="44.3" fill="#0d9488" rx="2"/>
+<text x="527.2" y="293.7" text-anchor="middle" class="val">100</text>
+<rect x="543.2" y="120.3" width="24" height="221.7" fill="#dc2626" rx="2"/>
+<text x="555.2" y="105.3" text-anchor="middle" class="pct">+400.0%</text>
+<text x="555.2" y="116.3" text-anchor="middle" class="val">500</text>
+<text x="527.2" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-4</text>
+<text x="527.2" y="374" text-anchor="middle" class="tick">5x Links/File</text>
+<text x="527.2" y="387" text-anchor="middle" class="tick" fill="#64748b">40 extra entries</text>
+<rect x="615.5" y="293.7" width="24" height="48.3" fill="#64748b" rx="2"/>
+<rect x="643.5" y="293.7" width="24" height="48.3" fill="#0d9488" rx="2"/>
+<text x="655.5" y="289.7" text-anchor="middle" class="val">109</text>
+<rect x="671.5" y="116.3" width="24" height="225.7" fill="#dc2626" rx="2"/>
+<text x="683.5" y="101.3" text-anchor="middle" class="pct">+367.0%</text>
+<text x="683.5" y="112.3" text-anchor="middle" class="val">509</text>
+<text x="655.5" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-5</text>
+<text x="655.5" y="374" text-anchor="middle" class="tick">Skewed Size</text>
+<text x="655.5" y="387" text-anchor="middle" class="tick" fill="#64748b">1x100 KiB (5x)</text>
+<rect x="743.8" y="297.7" width="24" height="44.3" fill="#64748b" rx="2"/>
+<rect x="771.8" y="297.7" width="24" height="44.3" fill="#0d9488" rx="2"/>
+<text x="783.8" y="293.7" text-anchor="middle" class="val">100</text>
+<rect x="799.8" y="253.3" width="24" height="88.7" fill="#dc2626" rx="2"/>
+<text x="811.8" y="238.3" text-anchor="middle" class="pct">+100.0%</text>
+<text x="811.8" y="249.3" text-anchor="middle" class="val">200</text>
+<text x="783.8" y="360" text-anchor="middle" class="tick" font-weight="bold">E3-6</text>
+<text x="783.8" y="374" text-anchor="middle" class="tick">2x + Symlinks</text>
+<text x="783.8" y="387" text-anchor="middle" class="tick" fill="#64748b">5 symlinks</text>
+<rect x="180" y="414" width="13" height="13" fill="#64748b" rx="2"/>
+<text x="199" y="425" class="legend">Expected Unique Size</text>
+<rect x="365" y="414" width="13" height="13" fill="#0d9488" rx="2"/>
+<text x="384" y="425" class="legend">mydu (inode tracking enabled)</text>
+<rect x="600" y="414" width="13" height="13" fill="#dc2626" rx="2"/>
+<text x="619" y="425" class="legend">mydu -n (inode tracking disabled)</text>
+</svg>
